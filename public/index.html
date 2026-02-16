@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'Élégance Rouge | Exclusive Lipstick</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">L'ÉLÉGANCE</div>
+            <ul class="nav-links">
+                <li><a href="#about">The Collection</a></li>
+                <li><a href="#story">Our Story</a></li>
+                <li><a href="#contact" class="cta-button">Pre-Order</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h1 class="fade-in-up">Redefining <span class="accent-text">Crimson</span></h1>
+                <p class="subtitle fade-in-up delay-1">The ultimate luxury in every stroke. Velvet matte finish that lasts an eternity.</p>
+                <a href="#contact" class="primary-btn fade-in-up delay-2">Join the Waitlist</a>
+            </div>
+            <div class="hero-image fade-in-up delay-2">
+                <div class="lipstick-visual">
+                    <div class="lipstick-bullet"></div>
+                    <div class="lipstick-base"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="features">
+            <div class="feature-card">
+                <h3>Rich Pigment</h3>
+                <p>Intense color payoff in just one swipe.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Hydrating Formula</h3>
+                <p>Infused with rare oils for supreme comfort.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Long Lasting</h3>
+                <p>12-hour wear without fading or feathering.</p>
+            </div>
+        </section>
+
+        <section id="contact" class="newsletter">
+            <div class="form-container">
+                <h2>Be the First to Know</h2>
+                <p>Exclusive access to our limited edition launch.</p>
+                <form id="leadForm">
+                    <div class="input-group">
+                        <input type="text" id="name" name="name" placeholder="Your Name" required>
+                    </div>
+                    <div class="input-group">
+                        <input type="email" id="email" name="email" placeholder="Email Address" required>
+                    </div>
+                    <button type="submit" class="submit-btn" id="submitBtn">Reserve Now</button>
+                </form>
+                <p id="formMessage" style="margin-top: 20px; color: #ffd700; display: none;"></p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 L'Élégance Beauty. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

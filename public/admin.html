@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'Élégance | VIP List Manager</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #d72638;
+            --secondary-color: #1a1a1a;
+            --accent-color: #ffd700;
+            --text-color: #f5f5f5;
+            --background-dark: #0f0f0f;
+            --font-serif: 'Playfair Display', serif;
+            --font-sans: 'Lato', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--background-dark);
+            color: var(--text-color);
+            margin: 0;
+            padding: 2rem;
+        }
+
+        h1 {
+            font-family: var(--font-serif);
+            color: var(--accent-color);
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        th {
+            color: var(--accent-color);
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+        }
+
+        tr:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .refresh-btn {
+            display: block;
+            margin: 0 auto 2rem;
+            padding: 0.8rem 2rem;
+            background: transparent;
+            border: 1px solid var(--primary-color);
+            color: var(--primary-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .refresh-btn:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .empty-state {
+            text-align: center;
+            color: #888;
+            padding: 2rem;
+            font-style: italic;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>VIP Waitlist Management</h1>
+
+    <div class="container">
+        <button id="refreshBtn" class="refresh-btn">Refresh List</button>
+        <div id="loading" style="text-align: center; display: none;">Loading...</div>
+        <table id="leadsTable">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Joined At</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Data will be populated here -->
+            </tbody>
+        </table>
+        <div id="emptyState" class="emptyState" style="display: none;">No VIP members yet.</div>
+    </div>
+
+    <script>
+        async function fetchLeads() {
+            const tbody = document.querySelector('#leadsTable tbody');
+            const loading = document.getElementById('loading');
+            const emptyState = document.getElementById('emptyState');
+
+            loading.style.display = 'block';
+            tbody.innerHTML = '';
+            emptyState.style.display = 'none';
+
+            try {
+                const response = await fetch('/api/leads');
+                const data = await response.json();
+
+                if (data.leads && data.leads.length > 0) {
+                    data.leads.forEach(lead => {
+                        const tr = document.createElement('tr');
+                        const date = new Date(lead.created_at).toLocaleString();
+                        tr.innerHTML = `
+                            <td>#${lead.id}</td>
+                            <td>${lead.name}</td>
+                            <td>${lead.email}</td>
+                            <td>${date}</td>
+                        `;
+                        tbody.appendChild(tr);
+                    });
+                } else {
+                    emptyState.style.display = 'block';
+                }
+            } catch (error) {
+                console.error('Error fetching leads:', error);
+                alert('Failed to load leads capabilities.');
+            } finally {
+                loading.style.display = 'none';
+            }
+        }
+
+        document.getElementById('refreshBtn').addEventListener('click', fetchLeads);
+
+        // Initial load
+        fetchLeads();
+    </script>
+</body>
+
+</html>

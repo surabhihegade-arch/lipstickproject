@@ -1,0 +1,301 @@
+:root {
+    --primary-color: #d72638; /* Deep Red */
+    --secondary-color: #1a1a1a; /* Dark Luxury */
+    --accent-color: #ffd700; /* Gold */
+    --text-color: #f5f5f5;
+    --background-dark: #0f0f0f;
+    --font-serif: 'Playfair Display', serif;
+    --font-sans: 'Lato', sans-serif;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+    background-color: var(--background-dark);
+    color: var(--text-color);
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem 5%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 90%;
+    z-index: 1000;
+    background: rgba(15, 15, 15, 0.8);
+    backdrop-filter: blur(10px);
+}
+
+.logo {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--accent-color);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--primary-color);
+}
+
+.cta-button {
+    border: 1px solid var(--accent-color);
+    padding: 0.5rem 1.5rem;
+    color: var(--accent-color) !important;
+}
+
+.cta-button:hover {
+    background: var(--accent-color);
+    color: var(--background-dark) !important;
+}
+
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 10%;
+    background: linear-gradient(135deg, #0f0f0f 0%, #1a0505 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 70% 50%, rgba(215, 38, 56, 0.1), transparent 50%);
+    pointer-events: none;
+}
+
+.hero-content {
+    max-width: 50%;
+    z-index: 2;
+}
+
+.hero h1 {
+    font-family: var(--font-serif);
+    font-size: 4rem;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+}
+
+.accent-text {
+    color: var(--primary-color);
+    font-style: italic;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: #ccc;
+    margin-bottom: 2rem;
+    font-weight: 300;
+}
+
+.primary-btn {
+    display: inline-block;
+    padding: 1rem 3rem;
+    background: var(--primary-color);
+    color: white;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: bold;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.primary-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(215, 38, 56, 0.3);
+}
+
+.hero-image {
+    width: 40%;
+    height: 60vh;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* CSS Lipstick Art */
+.lipstick-visual {
+    width: 120px;
+    height: 350px;
+    position: relative;
+    perspective: 1000px;
+    animation: float 6s ease-in-out infinite;
+}
+
+.lipstick-base {
+    width: 100%;
+    height: 40%;
+    background: linear-gradient(90deg, #b8860b 0%, #ffd700 30%, #ffd700 70%, #b8860b 100%);
+    position: absolute;
+    bottom: 0;
+    border-radius: 4px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+}
+
+.lipstick-bullet {
+    width: 70%;
+    height: 50%;
+    background: linear-gradient(90deg, #800000 0%, #e60023 40%, #e60023 60%, #800000 100%);
+    position: absolute;
+    bottom: 35%; 
+    left: 15%;
+    border-radius: 5px 5px 0 0;
+    transform-origin: bottom;
+    clip-path: polygon(0 25%, 100% 0, 100% 100%, 0% 100%); 
+    transition: height 0.5s ease;
+    z-index: 10;
+}
+
+/* Add a metallic ring */
+.lipstick-base::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: 10%;
+    width: 80%;
+    height: 10px;
+    background: linear-gradient(90deg, #444, #888, #444);
+    z-index: 5;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(2deg); }
+    100% { transform: translateY(0px) rotate(0deg); }
+}
+
+.features {
+    display: flex;
+    justify-content: space-around;
+    padding: 5rem 10%;
+    background: #141414;
+}
+
+.feature-card {
+    text-align: center;
+    width: 25%;
+    padding: 2rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--accent-color);
+}
+
+.feature-card h3 {
+    font-family: var(--font-serif);
+    color: var(--accent-color);
+    margin-bottom: 1rem;
+}
+
+.newsletter {
+    padding: 8rem 0;
+    text-align: center;
+    background: linear-gradient(to top, #0f0f0f, #220505);
+}
+
+.form-container {
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.input-group {
+    margin-bottom: 1.5rem;
+}
+
+input {
+    width: 100%;
+    padding: 1rem;
+    background: transparent;
+    border: 1px solid #333;
+    border-bottom: 1px solid var(--accent-color);
+    color: white;
+    font-family: var(--font-sans);
+    outline: none;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+
+input:focus {
+    border-color: var(--primary-color);
+    background: rgba(255,255,255,0.05);
+    padding-left: 1.5rem;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 1rem;
+    background: transparent;
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.submit-btn:hover {
+    background: var(--primary-color);
+    color: white;
+    box-shadow: 0 0 20px rgba(215, 38, 56, 0.3);
+}
+
+footer {
+    padding: 2rem;
+    text-align: center;
+    font-size: 0.8rem;
+    color: #666;
+    border-top: 1px solid #222;
+}
+
+.fade-in-up {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.8s forwards;
+}
+
+.delay-1 { animation-delay: 0.2s; }
+.delay-2 { animation-delay: 0.4s; }
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
